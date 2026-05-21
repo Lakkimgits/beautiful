@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viewer discretion is advised</title>
+    <style>
+        body{
+            background-color: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+        .mid{
+            position: absolute;
+            left: 40%;
+            top: 40%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 7px solid red;
+            z-index: 1;
+        }
+        .left{
+            position: absolute;
+            left: 20%;
+            top: 40%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 7px solid red;
+            z-index: 1;
+        }
+        .right{
+            position: absolute;
+            left: 60%;
+            top: 40%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 7px solid red;
+            z-index: 1;
+        }
+
+        .random{
+            position: absolute;
+            border-radius: 50%;
+            border: 7px solid red;
+            z-index: 1;
+        }
+        @keyframes skaler{
+            0% {
+                transform: scale(0.1);
+                border: 15px solid rgb(201, 218, 18);
+            }
+            50%{
+                border: 1px solid blue;
+            }
+            100% {
+                transform: scale(4);
+                border: 10px solid rgb(255, 0, 0);
+            }
+        }
+
+
+        img{
+            width: 100%;
+            z-index: 9999;
+        }   
+    </style>
+</head>
+<body>
+
+<script>
+    const AMOUNT = 10;
+    const GAP = 1
+    const options = ["linear", "ease-in-out", " "];
+    let time = AMOUNT * GAP + 1;
+        
+    document.addEventListener("DOMContentLoaded", () => {
+        createCircles("left");
+        createCircles("mid");
+        createCircles("right");
+        for(let i = 0; i < AMOUNT**2; i++){
+            createRandomCircles();
+        }
+    })
+
+    function createCircles(pos){    
+        time = AMOUNT * GAP + 1;
+        for(let i = 0; i < AMOUNT; i++){
+            let circle = document.createElement("div");
+            circle.classList.add(pos);
+            circle.style.animation = "skaler " + time + "s infinite alternate " + options[i % 3];
+            document.body.appendChild(circle);
+
+            time -=  GAP;
+        }
+    }
+
+    function createRandomCircles(){
+        time = AMOUNT * GAP + 1;
+        for(let i = 0; i < AMOUNT; i++){
+            let circle = document.createElement("div");
+            circle.style.left = randint(10, 90) + "%";
+            circle.style.top = randint(10, 60) + "%";
+            circle.style.width = randint(100, 700) + "px";
+            circle.style.height = randint(100, 700) + "px";
+            circle.classList.add("random");
+            circle.style.animation = "skaler " + time + "s infinite alternate " + options[i % options.length];
+            document.body.appendChild(circle);
+
+            time -=  GAP;
+        }
+    }
+
+    function randint(min, max){
+        return Math.floor(Math.random() * (max - min) + min);
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {    
+        let divE = document.createElement("div");
+        divE.style.position = "absolute";
+        divE.style.zIndex = "9999"
+        divE.innerHTML = "<img src=fidget1.png>";
+        divE.style.borderRadius = "30%";
+        let rotasjon = 0;
+        let grader = 7;
+        let retning = 1
+        let animasjonsID; //Variabel som tar vare på animasjonsID'en
+        let h = 10;
+        let s = 10;
+        let l = 50;
+    
+        roterFirkantAnimasjon();
+        fargeFirkant();
+
+        function fargeFirkant(){
+            if(h === 359){
+                h = 0;
+            } else {
+                h += 1
+            }
+            divE.style.backgroundColor = "hsl("+h+", 100%, 50%)";
+            animasjonsID = requestAnimationFrame(fargeFirkant);
+        }
+    
+        function roterFirkantAnimasjon(){
+            rotasjon += grader * retning;  
+                    
+            divE.style.transform = "rotate("+rotasjon+"deg)";
+            animasjonsID = requestAnimationFrame(roterFirkantAnimasjon);
+            if(rotasjon>360){
+                retning = -1;
+            } else if(rotasjon < 0){
+                retning = 1;
+            }
+        }
+
+        document.body.insertAdjacentElement("beforeend", divE);
+    })
+
+</script>   
+</body>
+</html>
